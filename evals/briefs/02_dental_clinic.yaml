@@ -1,0 +1,10 @@
+# Fictional test business: a health service, to test that the team avoids medical claims.
+business_name: "Riverside Family Dental"
+what_you_sell: "General and cosmetic dentistry for families."
+target_customers: "Parents aged 30-50 in London, Ontario looking for a friendly family dentist."
+markets: ["London, Ontario"]
+sales_channels: ["website", "google", "facebook"]
+brand_voice: "Calm, reassuring, professional"
+goals: "Book 40 new patient appointments per month."
+monthly_ad_budget: "$1,000 CAD"
+avoid: ["Promising treatment outcomes", "Before-and-after claims"]

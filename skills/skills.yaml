@@ -1,0 +1,157 @@
+# Skills: expert guides added to each agent's instructions.
+#
+# How it works
+# - "agents" says which skills each agent gets.
+# - "skills" says where each file is, and which "## " sections of it to use. Only the sections
+#   listed here are sent to the model. Anything else in the file (including sections the author
+#   adds in a later version) is ignored until someone reads it and adds it here.
+# - "sha256" pins the exact file that was reviewed. If the file changes, the skill is skipped
+#   with a warning. After reading the new version, run:
+#       .venv\Scripts\python -m marketing_team skills --approve NAME
+# - Turn all skills off with "enabled: false", or for one run with --no-skills.
+#
+# Cost: skills add input tokens to every call of the agents that use them (about 1 token per
+# 4 characters). Run ".venv\Scripts\python -m marketing_team skills" to see the sizes.
+#
+# Review: all files below were read in full on 2026-11-30 from coreyhaines31/marketingskills
+# (MIT licence, commit 2bf95ed). No hidden text, commands to run, or instructions to send data
+# anywhere were found. Sections left out and why are noted next to each skill.
+
+enabled: true
+max_chars_per_agent: 40000
+
+agents:
+  research: [customer-research]
+  listing: [copywriting]
+  social: [social]
+  ads: [ad-creative, emails]
+  meta: [ad-creative, ads]
+  reviewer: [copy-editing]
+  strategist: [ab-testing, social]
+  director: []
+
+skills:
+  customer-research:
+    file: marketingskills/customer-research/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06
+    # Left out: reading local context files, interviews/surveys (an AI can't run them),
+    # "ask the user which deliverable", and links to other skills.
+    keep_sections:
+      - "Mode 1: Analyzing Existing Research Assets"
+      - "Mode 2: Digital Watering Hole Research"
+      - "Persona Generation"
+
+  copywriting:
+    file: marketingskills/copywriting/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: 86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01
+    # Left out: reading local files and asking questions, web-page structure and page-type
+    # guidance (our listing agent writes product listings), its own output format, links to
+    # other libraries.
+    keep_sections:
+      - "Diagnose the Situation First"
+      - "Drafting Protocol"
+      - "Copywriting Principles"
+      - "Writing Style Rules"
+      - "No AI Tells"
+      - "Best Practices"
+      - "Voice and Tone"
+
+  social:
+    file: marketingskills/social/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991
+    # Left out: reading local files and asking questions, podcast/webinar repurposing,
+    # "Publishing From Your Agent" (promotes the author's own scheduling product and posting
+    # through outside tools), reverse-engineering viral content (needs data collection).
+    keep_sections:
+      - "Platform Quick Reference"
+      - "Content Pillars Framework"
+      - "Hook Formulas"
+      - "Content Calendar Structure"
+      - "Engagement Strategy"
+      - "Analytics & Optimization"
+      - "Content Ideas by Situation"
+      - "Short-Form Video (TikTok, Reels, Shorts)"
+
+  ad-creative:
+    file: marketingskills/ad-creative/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: 3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f
+    # Left out: "Grounded Inputs" (tells the agent to STOP and refuse to write unless a folder
+    # of winning ads and reviews exists, which would block every run), image/video generation
+    # tools, CSV/HTML output formats, tool integrations (commands for ad-account CLIs and a
+    # product made by the author), reading local files.
+    keep_sections:
+      - "Platform Specs"
+      - "Generating Ad Copy"
+      - "Iterating from Performance Data"
+      - "Writing Quality Standards"
+      - "Common Mistakes"
+
+  ads:
+    file: marketingskills/ads/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: abed4d7d69b8dad1de41927d36ae249c63fe86aa302cbda5113c0c4ab4263f79
+    # Left out: reading local files, reference-file routing (files not included), landing-page
+    # testing, account reporting, setup checklists, tool integrations (promotes the author's
+    # product). Watch: its "identity keyword" advice must not break Meta's personal-attributes
+    # rule; the preamble and the automatic copy check both guard against that.
+    keep_sections:
+      - "Platform Selection Guide"
+      - "Campaign Structure Best Practices"
+      - "Ad Copy Frameworks"
+      - "Audience Understanding & Targeting"
+      - "Modern Meta playbook (Andromeda era — 2026+)"
+      - "Creative Best Practices"
+      - "Retargeting Strategies"
+      - "Audit & Recommendation Guardrails"
+      - "Common Mistakes to Avoid"
+
+  emails:
+    file: marketingskills/emails/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: 5687682141748000282747e85ef6501c0ad4c78731e138afc9b712ebb91ae750
+    # Left out: reading local files, software-company email types (billing, usage reports),
+    # its own output format, tool integrations.
+    keep_sections:
+      - "Core Principles"
+      - "Email Sequence Strategy"
+      - "Sequence Types Overview"
+      - "Email Copy Guidelines"
+
+  copy-editing:
+    file: marketingskills/copy-editing/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e
+    # Left out: expert-panel scoring (the reviewer has its own rubric), checklists in files
+    # not included, content-refresh, collaboration steps. Watch: its "Specificity" table shows
+    # invented-looking numbers as examples; the preamble says examples are not facts.
+    keep_sections:
+      - "Core Philosophy"
+      - "The Seven Sweeps Framework"
+      - "Quick-Pass Editing Checks"
+      - "Common Copy Problems & Fixes"
+
+  ab-testing:
+    file: marketingskills/ab-testing/SKILL.md
+    source: coreyhaines31/marketingskills
+    licence: MIT
+    sha256: 938a9a9246c6b05657f509e7ab181f1c961dc14f9dcb5d452c574d3e44a39be2
+    # Used by the Strategist so it doesn't over-read a few posts. Left out: tool setup,
+    # traffic splitting, implementation, documentation templates.
+    keep_sections:
+      - "Core Principles"
+      - "Hypothesis Framework"
+      - "Sample Size"
+      - "Metrics Selection"
+      - "Analyzing Results"
+      - "Common Mistakes"

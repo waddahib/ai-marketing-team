@@ -1,0 +1,13 @@
+{
+  "business_name": "Driftwood & Silver",
+  "what_you_sell": "Handmade sterling silver jewellery inspired by the coast.",
+  "target_customers": "Women aged 25-55 who buy meaningful gifts and support makers.",
+  "products": [
+    {"name": "Wave Ring", "price": "$48", "key_features": ["Sterling silver", "Made to order"]}
+  ],
+  "markets": ["United States", "Canada"],
+  "sales_channels": ["etsy", "instagram", "pinterest"],
+  "brand_voice": "Personal, artistic, gentle",
+  "goals": "Reach 30 Etsy sales a month.",
+  "monthly_ad_budget": "$150 USD"
+}

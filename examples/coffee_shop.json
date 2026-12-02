@@ -1,0 +1,23 @@
+{
+  "business_name": "Northside Roasters",
+  "what_you_sell": "Small-batch coffee beans roasted weekly, sold in a neighbourhood café and shipped through our website.",
+  "target_customers": "Coffee lovers aged 25-45 who brew at home and care about freshness and where beans come from.",
+  "products": [
+    {
+      "name": "House Blend",
+      "description": "Chocolatey medium roast for everyday brewing.",
+      "price": "$19 / 340 g",
+      "key_features": ["Roasted weekly", "Works for espresso and filter"]
+    },
+    {
+      "name": "Monthly Subscription",
+      "description": "A new single-origin bag delivered every month."
+    }
+  ],
+  "markets": ["London, Ontario"],
+  "sales_channels": ["website", "instagram"],
+  "brand_voice": "Friendly, nerdy about coffee, down to earth",
+  "goals": "Grow subscriptions to 100 members.",
+  "monthly_ad_budget": "",
+  "avoid": ["Health claims about caffeine"]
+}

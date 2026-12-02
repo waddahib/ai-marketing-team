@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Marketing Team</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cff'/%3E%3Cpath d='M9 21l5-10 4 7 3-4 3 7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="viz-root">
+<div class="app">
+  <aside class="sidebar" aria-label="Main">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 21l5-10 4 7 3-4 4 7"/></svg></span>
+      <span>Marketing Team</span>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-item" data-tab="run" data-icon="run">Run the team</button>
+      <button class="nav-item" data-tab="results" data-icon="results">Results</button>
+      <button class="nav-item" data-tab="performance" data-icon="performance">Performance</button>
+      <button class="nav-item" data-tab="strategy" data-icon="strategy">Strategy</button>
+      <button class="nav-item" data-tab="reports" data-icon="reports">Reports</button>
+      <button class="nav-item" data-tab="setup" data-icon="setup">Setup</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="mode-badge" class="mode-badge" hidden>Demo mode<small>Fake answers and numbers</small></div>
+      <div id="side-connections" class="side-connections"></div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span class="sun" aria-hidden="true"></span><span id="theme-label">Light mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="pagehead">
+      <div>
+        <h1 id="page-title">Run the team</h1>
+        <p id="page-sub" class="muted"></p>
+      </div>
+      <div id="page-actions" class="actions"></div>
+    </header>
+
+    <!-- RUN -->
+    <section id="tab-run" class="tab-panel">
+      <div class="grid run-grid">
+        <div class="card">
+          <h2>New run</h2>
+          <label>Business file<select id="run-brief"></select></label>
+          <label>Model plan<select id="run-preset"></select></label>
+          <div id="preset-table" class="small-table"></div>
+          <fieldset>
+            <legend>Agents</legend>
+            <div id="run-agents" class="checks"></div>
+          </fieldset>
+          <div class="row">
+            <label>Review rounds
+              <select id="run-rounds"><option>0</option><option selected>1</option><option>2</option><option>3</option></select>
+            </label>
+            <label>Ad images
+              <select id="run-images"><option value="0" selected>None</option><option>1</option><option>2</option><option>3</option></select>
+            </label>
+            <label>Image size
+              <select id="run-sizes"><option value="square">Square (feed)</option><option value="story">Story (9:16)</option><option value="both">Both</option></select>
+            </label>
+          </div>
+          <label class="toggle"><input type="checkbox" id="run-mock"> Practice mode (free, fake answers)</label>
+          <p class="hint" id="run-keys"></p>
+          <button class="btn primary wide" id="run-start">Run the team</button>
+          <p class="error" id="run-error" role="alert"></p>
+        </div>
+        <div class="card live">
+          <div class="row space">
+            <h2>Live progress</h2>
+            <span id="run-job-title" class="muted"></span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="run-progress"></span></div>
+          <p id="run-progress-text" class="hint">Start a run to watch each agent work.</p>
+          <div id="run-board" class="board"></div>
+          <details><summary>Log</summary><pre id="run-log" class="log"></pre></details>
+          <button id="run-open" class="btn secondary" hidden>Open results</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="tab-results" class="tab-panel" hidden>
+      <div class="grid results-grid">
+        <aside class="card run-list">
+          <h2>Runs</h2>
+          <div id="runs"></div>
+        </aside>
+        <div class="card run-detail">
+          <div id="run-header"><p class="muted">Pick a run to see the team's work.</p></div>
+          <nav class="subtabs" id="run-subtabs" hidden></nav>
+          <div id="run-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section id="tab-performance" class="tab-panel" hidden>
+      <div id="perf-notes" class="notes"></div>
+      <div id="perf-kpis" class="kpis"></div>
+      <div class="grid perf-grid">
+        <div class="card span-2"><div class="card-head"><h2>Followers over time</h2><span class="muted small" id="followers-range"></span></div><div id="chart-followers" class="chart"></div></div>
+        <div class="card"><div class="card-head"><h2>Where engagement comes from</h2></div><div id="chart-mix" class="chart donut"></div></div>
+        <div class="card span-2"><div class="card-head"><h2>Views per post</h2><span class="muted small">Oldest to newest</span></div><div id="chart-views" class="chart"></div></div>
+        <div class="card"><div class="card-head"><h2>By platform</h2></div><div id="perf-platforms" class="platforms"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Every post</h2><span class="muted small">Click a column to sort</span></div>
+        <div id="perf-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- STRATEGY -->
+    <section id="tab-strategy" class="tab-panel" hidden>
+      <div class="grid strategy-grid">
+        <div class="card">
+          <div id="strategy-job"></div>
+          <p class="error" id="strategy-error" role="alert"></p>
+          <div id="strategy-latest" class="prose"><p class="muted">No strategy yet. Refresh your numbers on the Performance page, then update the strategy.</p></div>
+        </div>
+        <div class="card">
+          <h2>Settings</h2>
+          <label>Business file<select id="strategy-brief"></select></label>
+          <label>Model plan<select id="strategy-preset"></select></label>
+          <label class="toggle"><input type="checkbox" id="strategy-auto"> Update automatically when results drop (at most once a day)</label>
+          <h2 class="gap-top">History</h2>
+          <div id="strategy-history"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="tab-reports" class="tab-panel" hidden>
+      <div class="card"><div id="reports"></div></div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="tab-setup" class="tab-panel" hidden>
+      <div class="grid two">
+        <div class="card">
+          <h2>Connections</h2>
+          <div id="setup-keys"></div>
+          <p class="hint">Keys live in your <code>.env</code> file and never leave your computer. Restart the dashboard after editing it.</p>
+        </div>
+        <div class="card prose">
+          <h2>Connect Instagram and Facebook</h2>
+          <ol>
+            <li>Make your Instagram a <strong>Business</strong> or <strong>Creator</strong> account (Instagram app, then Settings, then Account type).</li>
+            <li>Go to <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a> and create an app.</li>
+            <li><strong>Instagram:</strong> add the Instagram product, open "API setup with Instagram business login", and generate an access token for your account. Put it in <code>.env</code> as <code>INSTAGRAM_ACCESS_TOKEN</code>.</li>
+            <li><strong>Facebook Page:</strong> in Graph API Explorer, get a Page access token with <code>pages_read_engagement</code> and <code>read_insights</code>. Put the Page ID and token in <code>.env</code> as <code>FACEBOOK_PAGE_ID</code> and <code>FACEBOOK_PAGE_ACCESS_TOKEN</code>.</li>
+            <li>Restart the dashboard and press <strong>Refresh numbers</strong>.</li>
+          </ol>
+          <h2>TikTok or anything else</h2>
+          <p>Download the <a href="/static/metrics_template.csv" download>CSV template</a>, fill in your numbers, and use <strong>Import CSV</strong> on the Performance page.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Skills</h2>
+        <p class="hint">Expert guides added to each agent's instructions. Change them in <code>skills/skills.yaml</code>. To see exactly what an agent receives, run <code>.venv\Scripts\python -m marketing_team skills --show meta</code>.</p>
+        <div id="setup-skills" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="perf-csv" accept=".csv,text/csv" hidden>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

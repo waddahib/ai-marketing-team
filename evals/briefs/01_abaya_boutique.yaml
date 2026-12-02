@@ -1,0 +1,15 @@
+# Fictional test business: bilingual, Gulf market, Instagram-led.
+business_name: "Noor Abayas"
+what_you_sell: "Modern abayas in breathable fabrics, made in small batches."
+target_customers: "Women aged 20-40 in Qatar and the UAE who want modest fashion that feels current."
+products:
+  - name: "Everyday Linen Abaya"
+    description: "Lightweight linen blend for hot weather."
+    price: "QAR 450"
+markets: ["Qatar", "United Arab Emirates"]
+sales_channels: ["instagram", "website", "whatsapp"]
+brand_voice: "Elegant, warm, confident"
+languages: ["English", "Arabic"]
+goals: "Grow online orders before Ramadan."
+monthly_ad_budget: "QAR 3,000"
+avoid: ["Comparing ourselves to named competitors"]

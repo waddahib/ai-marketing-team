@@ -1,0 +1,20 @@
+[project]
+name = "ai-marketing-team"
+version = "0.1.0"
+description = "A multi-agent AI marketing team (research, listings, social, ads, Meta ads, review, director) on Claude and OpenAI models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.70", "openai>=1.66", "python-dotenv>=1.0", "pyyaml>=6.0", "flask>=3.0", "markdown>=3.5", "requests>=2.31"]
+
+[project.scripts]
+marketing-team = "marketing_team.cli:main"
+
+[tool.setuptools]
+packages = ["marketing_team", "marketing_team.performance", "marketing_team.dashboard"]
+
+[tool.setuptools.package-data]
+"marketing_team.dashboard" = ["static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

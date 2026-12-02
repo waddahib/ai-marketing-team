@@ -1,0 +1,13 @@
+# Fictional test business: B2B software, to test channels like LinkedIn and email.
+business_name: "ShiftPilot"
+what_you_sell: "Online staff scheduling software for restaurants and cafés."
+target_customers: "Owners and managers of independent restaurants with 10-50 staff."
+products:
+  - name: "ShiftPilot Pro"
+    description: "Scheduling, shift swaps and time-off requests in one app."
+    price: "$39 per location per month"
+markets: ["Canada", "United States"]
+sales_channels: ["website", "linkedin", "email"]
+brand_voice: "Practical, friendly, no jargon"
+goals: "Get 200 free-trial sign-ups in 3 months."
+monthly_ad_budget: "$2,000 USD"

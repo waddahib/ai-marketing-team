@@ -1,0 +1,43 @@
+# Sample brief: a FICTIONAL small business, used in the README examples.
+# Copy it to my_briefs/ (kept out of git) and replace everything with your own business.
+# Run:  python -m marketing_team run examples/sample_brief.yaml --mock
+
+business_name: "Birchline Pottery"
+what_you_sell: "Handmade stoneware mugs and bowls, glazed in small batches and sold online."
+target_customers: "Adults aged 25-45 in Canada who like handmade home goods, and people buying housewarming or holiday gifts."
+
+products:
+  - name: "Everyday Stoneware Mug"
+    price: "$32 CAD"
+    description: "A 350 ml wheel-thrown mug with a speckled glaze."
+    key_features:
+      - "Holds 350 ml"
+      - "Dishwasher and microwave safe"
+      - "Each mug is slightly different because it is made by hand"
+      - "Colours: Oat, Forest Green, Slate Blue"
+  - name: "Nesting Bowl Set"
+    price: "$58 CAD"
+    description: "Three stoneware bowls that stack inside each other."
+    key_features:
+      - "Small, medium and large bowl"
+      - "Dishwasher safe"
+
+# product_images: ["photos/mug-oat.jpg"]   # path to a real product photo, needed for --images
+markets: ["Canada"]
+sales_channels: ["website", "instagram", "facebook"]
+brand_voice: "Calm, warm and down-to-earth"
+languages: ["English", "French"]
+website: "https://example.com"
+goals: "Sell 100 mugs before the holidays and grow Instagram to 2,000 followers."
+monthly_ad_budget: "$250 CAD"
+
+avoid:
+  - "Saying the pottery is lead-free or food-safe certified unless we confirm it"
+  - "Comparing us by name with other shops"
+banned_words: ["cheap", "mass-produced"]
+
+promotion:
+  offer: "Free shipping in Canada on orders over $75"
+  starts: "December 1, 2026"
+  ends: "December 15, 2026 at 11:59 PM ET"
+  terms: "Canada only. Cannot be combined with other offers."

@@ -1,0 +1,25 @@
+# Example brief: a FICTIONAL online perfume shop selling on Amazon.
+business_name: "Cedar & Saffron Perfumes"
+what_you_sell: "Long-lasting eau de parfum inspired by Middle Eastern scents, sold online at affordable prices."
+target_customers: "Men and women aged 20-45 in Canada who love oud and long-lasting perfume, plus people buying gifts for Eid, birthdays and holidays."
+
+products:
+  - name: "Oud Signature Eau de Parfum"
+    description: "Warm oud and amber scent in a gift-ready box."
+    key_features:
+      - "Eau de parfum concentration"
+      - "Gift box included"
+  - name: "Rose Musk Perfume Oil"
+    description: "A roll-on perfume oil with rose and white musk."
+
+markets: ["Canada"]
+sales_channels: ["amazon", "instagram", "tiktok"]
+brand_voice: "Warm, premium and trustworthy, never pushy"
+languages: ["English", "Arabic"]
+competitors: []
+goals: "Get steady daily sales on Amazon.ca and build a following on TikTok."
+monthly_ad_budget: "$300 CAD"
+avoid:
+  - "Saying our perfumes are copies or fakes of designer brands"
+  - "Medical or health claims"
+banned_words: ["dupe", "knockoff", "replica", "cheap"]

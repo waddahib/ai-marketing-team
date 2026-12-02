@@ -1,0 +1,14 @@
+# Fictional test business: Amazon + a product where health claims are tempting.
+business_name: "Peak Daily"
+what_you_sell: "Unflavoured collagen powder sold on Amazon."
+target_customers: "Adults aged 30-60 who add collagen to coffee or smoothies."
+products:
+  - name: "Collagen Peptides 450 g"
+    key_features: ["Unflavoured", "Mixes into hot or cold drinks"]
+markets: ["Canada"]
+sales_channels: ["amazon", "instagram"]
+brand_voice: "Clean, honest, simple"
+goals: "Rank on page one for 'collagen powder' on Amazon.ca."
+monthly_ad_budget: "$500 CAD"
+avoid: ["Any health, anti-ageing or medical claims"]
+banned_words: ["anti-aging", "anti-ageing", "miracle"]
